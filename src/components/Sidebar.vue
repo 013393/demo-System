@@ -1,67 +1,57 @@
+
 <template>
-  <aside class="w-64 min-h-screen bg-slate-900 text-white p-5 flex flex-col">
-    <div class="flex items-center gap-3 mb-8">
-      <h1 class="text-2xl font-bold text-blue-400">
-        L>S>N
-      </h1>
-    </div>
-    <nav class="space-y-2 flex-1">
-      <button
+  <aside class="w-64 min-h-screen bg-slate-900 text-white p-4">
+    <h2 class="text-2xl font-bold mb-8">
+      L>S>N
+    </h2>
+
+    <nav class="space-y-2">
+      <RouterLink
         v-for="menu in menus"
         :key="menu.name"
-        @click="$emit('changePage', menu.name)"
-        class="w-full flex items-center gap-3 text-left p-3 rounded-lg hover:bg-slate-700 transition duration-200"
-        :class="activePage === menu.name
-          ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30'
-          : 'text-slate-300'">
-        <el-icon :size="19">
-          <component :is="menu.icon" />
-        </el-icon>
-        <span class="font-medium">{{ menu.name }}</span>
-      </button>
+        :to="menu.path"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors"
+        :class="route.path === menu.path
+          ? 'bg-blue-600 text-white'
+          : 'text-slate-300 hover:bg-slate-800 hover:text-white'"
+      >
+        <component :is="menu.icon" class="w-5 h-5" />
+        <span>{{ menu.name }}</span>
+      </RouterLink>
     </nav>
-    <div class="mt-6 pt-5 border-t border-slate-700">
-      <p class="text-xs text-slate-500 text-center">
-      Management System
-      </p>
-      <p class="text-xs text-slate-600 text-center mt-1">
-        Version 1.0.0
-      </p>
-    </div>
   </aside>
 </template>
+
 <script setup>
+import { useRoute, RouterLink } from 'vue-router'
+
 import {
-  Monitor,
-  DataBoard,
-  User,
-  UserFilled,
-  CollectionTag,
-  Operation,
-  Goods,
+  LayoutDashboard,
+  Users,
+  UserRound,
+  Tags,
+  Ruler,
+  Package,
   ShoppingCart,
-  Tickets,
-  Shop,
-  ShoppingBag,
-  Wallet,
-  Setting,
-} from '@element-plus/icons-vue'
-defineProps({
-  activePage: String
-})
-defineEmits(['changePage'])
+  Receipt,
+  Truck,
+  CreditCard,
+  Settings
+} from 'lucide-vue-next'
+
+const route = useRoute()
+
 const menus = [
-  { name: 'Dashboard', icon: DataBoard },
-  { name: 'Employees', icon: User },
-  { name: 'Customers', icon: UserFilled },
-  { name: 'Categories', icon: CollectionTag },
-  { name: 'Units', icon: Operation },
-  { name: 'Items', icon: Goods },
-  { name: 'Sales', icon: ShoppingCart },
-  { name: 'Receipts', icon: Tickets },
-  { name: 'Vendors', icon: Shop },
-  { name: 'Purchases', icon: ShoppingBag },
-  { name: 'Payments', icon: Wallet },
-  { name: 'Settings', icon: Setting }
+  { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+  { name: 'Employees', path: '/employees', icon: Users },
+  { name: 'Customers', path: '/customers', icon: UserRound },
+  { name: 'Categories', path: '/categories', icon: Tags },
+  { name: 'Units', path: '/units', icon: Ruler },
+  { name: 'Items', path: '/items', icon: Package },
+  { name: 'Sales', path: '/sales', icon: ShoppingCart },
+  { name: 'Receipts', path: '/receipts', icon: Receipt },
+  { name: 'Vendors', path: '/vendors', icon: Truck },
+  { name: 'Payments', path: '/payments', icon: CreditCard },
+  { name: 'Settings', path: '/settings', icon: Settings }
 ]
 </script>

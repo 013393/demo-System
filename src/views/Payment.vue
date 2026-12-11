@@ -14,14 +14,11 @@
           Manage vendor payments
         </p>
       </div>
-
       <el-button type="primary" @click="openAdd">
         <el-icon class="mr-1"><Plus /></el-icon>
         Add Payment
       </el-button>
     </div>
-
-    <!-- Summary Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
         <div class="flex items-center justify-between">
@@ -157,8 +154,6 @@
         </template>
       </el-table>
     </div>
-
-    <!-- Add / Edit Dialog -->
     <el-dialog
       v-model="dialogVisible"
       :title="isEdit ? 'Edit Payment' : 'Add Payment'"
@@ -173,8 +168,6 @@
         status-icon
       >
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
-
-          <!-- Transaction Date -->
           <el-form-item label="Transaction Date" prop="tranDate">
             <el-date-picker
               v-model="form.tranDate"
@@ -185,8 +178,6 @@
               class="!w-full"
             />
           </el-form-item>
-
-          <!-- Vendor -->
           <el-form-item label="Vendor" prop="vendorId">
             <el-select
               v-model="form.vendorId"
