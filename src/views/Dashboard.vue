@@ -605,7 +605,7 @@ onUnmounted(() => {
 <style scoped>
 :deep(.el-card__header) {
   padding: 18px 20px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid white;
 }
 
 :deep(.el-card__body) {

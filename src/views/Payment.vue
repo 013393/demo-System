@@ -1,7 +1,5 @@
-
 <template>
   <div class="space-y-6">
-    <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
       <div>
         <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
@@ -62,35 +60,28 @@
         </div>
       </div>
     </div>
-
-    <!-- Table -->
     <div class="bg-white p-5 rounded-xl shadow-sm">
       <div class="flex flex-col md:flex-row justify-between gap-4 mb-5">
         <el-input
           v-model="search"
           placeholder="Search payment..."
           clearable
-          class="max-w-sm"
-        >
+          class="max-w-sm">
           <template #prefix>
             <el-icon><Search /></el-icon>
           </template>
         </el-input>
-
         <el-tag type="info" size="large">
           Total: {{ filteredPayments.length }} Payments
         </el-tag>
       </div>
-
       <el-table :data="filteredPayments" stripe border>
         <el-table-column prop="_id" label="Payment ID" width="115" />
-
         <el-table-column label="Date" min-width="125">
           <template #default="scope">
             {{ formatDate(scope.row.tranDate) }}
           </template>
         </el-table-column>
-
         <el-table-column label="Vendor" min-width="150">
           <template #default="scope">
             {{ getVendorName(scope.row.vendorId) }}
@@ -193,8 +184,6 @@
               />
             </el-select>
           </el-form-item>
-
-          <!-- Employee -->
           <el-form-item label="Employee" prop="employeeId">
             <el-select
               v-model="form.employeeId"
@@ -210,8 +199,6 @@
               />
             </el-select>
           </el-form-item>
-
-          <!-- Purchase ID -->
           <el-form-item label="Purchase ID" prop="purchaseId">
             <el-input
               v-model="form.purchaseId"
@@ -252,8 +239,6 @@
             </el-input>
           </el-form-item>
         </div>
-
-        <!-- Memo -->
         <el-form-item label="Memo">
           <el-input
             v-model="form.memo"
@@ -308,31 +293,19 @@ import {
   Check
 } from '@element-plus/icons-vue'
 
-// ==============================
-// Data
-// ==============================
-
 const payments = ref(
   JSON.parse(localStorage.getItem('payments') || '[]')
 )
-
 const vendors = ref(
   JSON.parse(localStorage.getItem('vendors') || '[]')
 )
-
 const employees = ref(
   JSON.parse(localStorage.getItem('employees') || '[]')
 )
-
 const search = ref('')
 const dialogVisible = ref(false)
 const isEdit = ref(false)
 const formRef = ref(null)
-
-// ==============================
-// Form
-// ==============================
-
 const form = ref({
   _id: '',
   tranDate: '',

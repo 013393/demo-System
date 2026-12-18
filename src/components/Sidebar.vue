@@ -1,4 +1,3 @@
-
 <template>
   <aside class="w-64 min-h-screen bg-slate-900 text-white p-4">
     <h2 class="text-2xl font-bold mb-8">
@@ -21,10 +20,8 @@
     </nav>
   </aside>
 </template>
-
 <script setup>
 import { useRoute, RouterLink } from 'vue-router'
-
 import {
   LayoutDashboard,
   Users,
@@ -33,6 +30,7 @@ import {
   Ruler,
   Package,
   ShoppingCart,
+  ShoppingBag,
   Receipt,
   Truck,
   CreditCard,
@@ -50,8 +48,10 @@ const menus = [
   { name: 'Items', path: '/items', icon: Package },
   { name: 'Sales', path: '/sales', icon: ShoppingCart },
   { name: 'Receipts', path: '/receipts', icon: Receipt },
+  { name: 'Purchases', path: '/purchases', icon: ShoppingBag },
   { name: 'Vendors', path: '/vendors', icon: Truck },
   { name: 'Payments', path: '/payments', icon: CreditCard },
-  { name: 'Settings', path: '/settings', icon: Settings }
+  { name: 'Settings', path: '/settings', icon: Settings },
+  
 ]
 </script>

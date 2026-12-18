@@ -7,9 +7,11 @@ import Units from '../views/Units.vue'
 import Items from '../views/Items.vue'
 import Sales from '../views/Sales.vue'
 import Receipts from '../views/Receipts.vue'
+import Purchases from '../views/Purchases.vue'
 import Vendors from '../views/Vendors.vue'
 import Payment from '../views/Payment.vue'
 import Settings from '../views/Settings.vue'
+
 
 const routes = [
   {
@@ -56,6 +58,11 @@ const routes = [
     name: 'Receipts',
     component: Receipts
   },
+    {
+  path: '/purchases',
+  name:'purchaes',
+  component: Purchases
+},
   {
     path: '/vendors',
     name: 'Vendors',
@@ -71,6 +78,7 @@ const routes = [
     name: 'Settings',
     component: Settings
   }
+
 ]
 
 const router = createRouter({
