@@ -1,3 +1,4 @@
+
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -80,6 +81,7 @@ function readLocalArray(key) {
     if (!raw) return []
 
     const data = JSON.parse(raw)
+
     if (Array.isArray(data)) return data
     if (Array.isArray(data?.items)) return data.items
     if (Array.isArray(data?.data)) return data.data
@@ -88,6 +90,28 @@ function readLocalArray(key) {
   } catch (error) {
     console.error(`Cannot read ${key}:`, error)
     return []
+  }
+}
+
+function savePurchaseToLocalStorage(payload) {
+  try {
+    const purchases = readLocalArray('purchases')
+
+    const index = purchases.findIndex(
+      item => String(item.refNo) === String(payload.refNo)
+    )
+
+    if (index !== -1) {
+      purchases[index] = payload
+    } else {
+      purchases.push(payload)
+    }
+
+    localStorage.setItem('purchases', JSON.stringify(purchases))
+
+    window.dispatchEvent(new Event('purchases-updated'))
+  } catch (error) {
+    console.error('Cannot save purchase:', error)
   }
 }
 
@@ -107,6 +131,7 @@ function handleEmployeeChange() {
   const employee = employees.value.find(
     item => getId(item) === String(purchase.value.employeeId)
   )
+
   purchase.value.branchId = employee?.branchId || ''
 }
 
@@ -130,6 +155,7 @@ const taxAmount = computed(() => {
     Math.max(Number(purchase.value.taxRate) || 0, 0),
     100
   )
+
   return (Math.max(0, subTotal.value - discount.value) * rate) / 100
 })
 
@@ -297,7 +323,10 @@ async function handleSave(data = {}) {
       throw new Error(result.message || 'Failed to save purchase')
     }
 
+    savePurchaseToLocalStorage(payload)
+
     ElMessage.success('Purchase saved successfully')
+
     purchase.value = createPurchase()
     errors.value = {}
   } catch (error) {
@@ -321,6 +350,7 @@ async function handleCancel() {
 
     purchase.value = createPurchase()
     errors.value = {}
+
     ElMessage.success('Purchase cancelled')
   } catch {
     return
@@ -340,6 +370,7 @@ function formatMoney(value) {
 
 onMounted(() => {
   loadLocalData()
+
   window.addEventListener('storage', handleLocalUpdate)
   window.addEventListener('items-updated', handleLocalUpdate)
   window.addEventListener('employees-updated', handleLocalUpdate)
@@ -367,25 +398,6 @@ onUnmounted(() => {
             Create and manage purchase transactions
           </p>
         </div>
-
-        <div class="flex gap-2">
-          <button
-            type="button"
-            @click="handleCancel"
-            class="rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-600 hover:bg-slate-50"
-          >
-            Cancel
-          </button>
-
-          <button
-            type="button"
-            @click="handleSave()"
-            :disabled="saving"
-            class="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {{ saving ? 'Saving...' : 'Save Purchase' }}
-          </button>
-        </div>
       </div>
 
       <PurchaseHeader
@@ -402,7 +414,6 @@ onUnmounted(() => {
         @cancel="handleCancel"
         @add-item="handleAddItem"
       />
-
-      </div>
+    </div>
   </div>
 </template>

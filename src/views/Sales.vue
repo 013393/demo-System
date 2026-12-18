@@ -109,13 +109,11 @@ function updatePrice(payload) {
 
   item.price = Math.max(0, price || 0)
 }
-
-function removeItem(item) {
+function removeItem(rowId) {
   cart.value = cart.value.filter(row =>
-    row.rowId !== item.rowId
+    row.rowId !== rowId
   )
 }
-
 function clearCart() {
   cart.value = []
   form.value.totalReceived = 0

@@ -1,3 +1,4 @@
+
 <template>
   <div class="min-h-screen bg-slate-50 p-6">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
@@ -11,6 +12,7 @@
         New Receipt
       </el-button>
     </div>
+
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
         <div class="flex justify-between items-center">
@@ -23,6 +25,7 @@
           {{ receipts.length }}
         </h2>
       </div>
+
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
         <div class="flex justify-between items-center">
           <p class="text-sm text-slate-500">Total Received</p>
@@ -34,6 +37,7 @@
           ${{ totalReceived.toFixed(2) }}
         </h2>
       </div>
+
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
         <div class="flex justify-between items-center">
           <p class="text-sm text-slate-500">Total Discount</p>
@@ -46,22 +50,26 @@
         </h2>
       </div>
     </div>
+
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-5">
         <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
           <el-icon class="text-blue-600"><List /></el-icon>
           Receipts List
         </h2>
+
         <el-input
           v-model="search"
           placeholder="Search Receipt or Customer..."
           clearable
-          class="!w-full md:!w-80">
+          class="!w-full md:!w-80"
+        >
           <template #prefix>
             <el-icon><Search /></el-icon>
           </template>
         </el-input>
       </div>
+
       <el-table :data="filteredReceipts" stripe style="width: 100%">
         <el-table-column prop="_id" label="Receipt ID" min-width="110">
           <template #default="scope">
@@ -71,6 +79,9 @@
             </span>
           </template>
         </el-table-column>
+
+        <el-table-column prop="saleId" label="Sale ID" min-width="110" />
+
         <el-table-column prop="tranDate" label="Date" min-width="130">
           <template #default="scope">
             <span class="flex items-center gap-2">
@@ -79,6 +90,7 @@
             </span>
           </template>
         </el-table-column>
+
         <el-table-column prop="customerName" label="Customer" min-width="150">
           <template #default="scope">
             <span class="flex items-center gap-2">
@@ -87,6 +99,7 @@
             </span>
           </template>
         </el-table-column>
+
         <el-table-column prop="employeeName" label="Employee" min-width="150">
           <template #default="scope">
             <span class="flex items-center gap-2">
@@ -95,6 +108,7 @@
             </span>
           </template>
         </el-table-column>
+
         <el-table-column label="Receive" min-width="130" align="right">
           <template #default="scope">
             <span class="font-semibold text-green-600">
@@ -103,6 +117,7 @@
             </span>
           </template>
         </el-table-column>
+
         <el-table-column label="Discount" min-width="120" align="right">
           <template #default="scope">
             <span class="text-orange-500">
@@ -111,6 +126,7 @@
             </span>
           </template>
         </el-table-column>
+
         <el-table-column label="Action" width="150" fixed="right" align="center">
           <template #default="scope">
             <el-tooltip content="View Receipt" placement="top">
@@ -118,6 +134,7 @@
                 <el-icon><View /></el-icon>
               </el-button>
             </el-tooltip>
+
             <el-tooltip content="Delete Receipt" placement="top">
               <el-button type="danger" circle plain @click="deleteReceipt(scope.row._id)">
                 <el-icon><Delete /></el-icon>
@@ -125,6 +142,7 @@
             </el-tooltip>
           </template>
         </el-table-column>
+
         <template #empty>
           <el-empty description="No receipts found">
             <el-icon class="text-3xl text-slate-400"><Document /></el-icon>
@@ -132,29 +150,34 @@
         </template>
       </el-table>
     </div>
+
     <el-dialog
       v-model="dialogVisible"
       width="75%"
       top="5vh"
-      destroy-on-close>
+      destroy-on-close
+    >
       <template #header>
         <div class="flex items-center gap-2 text-lg font-bold text-slate-800">
           <el-icon class="text-blue-600"><CirclePlus /></el-icon>
           Create New Receipt
         </div>
       </template>
+
       <div class="space-y-5">
         <div>
           <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
             <el-icon class="text-blue-600"><InfoFilled /></el-icon>
             Receipt Information
           </h3>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-medium text-slate-600 mb-1">
                 <el-icon><Calendar /></el-icon>
                 Receipt Date
               </label>
+
               <el-date-picker
                 v-model="form.tranDate"
                 type="date"
@@ -162,17 +185,21 @@
                 placeholder="Select date"
                 class="!w-full"
                 :class="{ 'error-input': errors.tranDate }"
-                @change="clearError('tranDate')"/>
+                @change="clearError('tranDate')"
+              />
+
               <p v-if="errors.tranDate" class="text-red-500 text-xs mt-1 flex items-center gap-1">
                 <el-icon><WarningFilled /></el-icon>
                 Please select receipt date
               </p>
             </div>
+
             <div>
               <label class="block text-sm font-medium text-slate-600 mb-1">
                 <el-icon><User /></el-icon>
                 Customer
               </label>
+
               <el-select
                 v-model="form.customerId"
                 placeholder="Select customer"
@@ -216,6 +243,7 @@
                 v-model="form.employeeId"
                 placeholder="Select employee"
                 filterable
+                clearable
                 class="!w-full"
                 :class="{ 'error-input': errors.employeeId }"
                 @change="changeEmployee"
@@ -238,12 +266,39 @@
                 Please select employee with a valid Branch ID
               </p>
             </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-600 mb-1">
+                Sale  <span class="text-red-500">*</span>
+              </label>
+
+              <el-select
+                v-model="form.sale"
+                placeholder="Select Sale "
+                filterable
+                clearable
+                class="!w-full"
+                :class="{ 'error-input': errors.sale }"
+                @change="clearError('sale')"
+              >
+                <el-option
+                  v-for="sale in sales"
+                  :key="sale._id"
+                  :label="String(sale._id)"
+                  :value="sale._id"
+                />
+              </el-select>
+
+              <p v-if="errors.saleId" class="text-red-500 text-xs mt-1 flex items-center gap-1">
+                <el-icon><WarningFilled /></el-icon>
+                Please select Sale 
+              </p>
+            </div>
           </div>
         </div>
 
         <el-divider />
 
-        <!-- Payment Information -->
         <div>
           <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
             <el-icon class="text-green-600"><Money /></el-icon>
@@ -307,7 +362,6 @@
           </div>
         </div>
 
-        <!-- Payment Summary -->
         <div class="bg-blue-50 rounded-xl p-5">
           <h3 class="font-bold text-blue-800 mb-4 flex items-center gap-2">
             <el-icon><Wallet /></el-icon>
@@ -359,7 +413,6 @@
       </template>
     </el-dialog>
 
-    <!-- Receipt Details Dialog -->
     <el-dialog v-model="detailVisible" width="90%">
       <template #header>
         <div class="flex items-center gap-2 text-lg font-bold text-slate-800">
@@ -373,6 +426,11 @@
           <p class="flex items-center gap-2">
             <el-icon class="text-blue-600"><Tickets /></el-icon>
             <b>Receipt ID:</b> {{ selectedReceipt._id }}
+          </p>
+
+          <p class="flex items-center gap-2">
+            <el-icon class="text-blue-600"><Document /></el-icon>
+            <b>Sale:</b> {{ selectedReceipt.sale }}
           </p>
 
           <p class="flex items-center gap-2">
@@ -494,7 +552,13 @@ function getLocalDate() {
 function loadStorage(key, fallback = []) {
   try {
     const data = localStorage.getItem(key)
-    return data ? JSON.parse(data) : fallback
+    const parsed = data ? JSON.parse(data) : fallback
+
+    if (Array.isArray(parsed)) return parsed
+    if (Array.isArray(parsed?.items)) return parsed.items
+    if (Array.isArray(parsed?.data)) return parsed.data
+
+    return fallback
   } catch {
     return fallback
   }
@@ -502,6 +566,7 @@ function loadStorage(key, fallback = []) {
 
 const customers = ref([])
 const employees = ref([])
+const sales = ref([])
 const receipts = ref(loadStorage('receipts', []))
 
 const search = ref('')
@@ -517,6 +582,7 @@ function emptyForm() {
     branchId: '',
     customerId: '',
     employeeId: '',
+    saleId: '',
     receive: 0,
     discount: 0,
     memo: ''
@@ -533,18 +599,27 @@ function loadEmployees() {
   employees.value = loadStorage('employees', [])
 }
 
+function loadSales() {
+  sales.value = loadStorage('sales', [])
+}
+
 onMounted(() => {
   loadCustomers()
   loadEmployees()
+  loadSales()
   receipts.value = loadStorage('receipts', [])
 
   window.addEventListener('customers-updated', loadCustomers)
   window.addEventListener('employees-updated', loadEmployees)
+  window.addEventListener('sales-updated', loadSales)
+  window.addEventListener('storage', loadSales)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('customers-updated', loadCustomers)
   window.removeEventListener('employees-updated', loadEmployees)
+  window.removeEventListener('sales-updated', loadSales)
+  window.removeEventListener('storage', loadSales)
 })
 
 watch(
@@ -583,6 +658,7 @@ const filteredReceipts = computed(() => {
   return receipts.value.filter(receipt => {
     return (
       String(receipt._id || '').toLowerCase().includes(keyword) ||
+      String(receipt.saleId || '').toLowerCase().includes(keyword) ||
       String(receipt.customerName || '').toLowerCase().includes(keyword)
     )
   })
@@ -600,6 +676,7 @@ function nextReceiptId() {
 function openAdd() {
   loadCustomers()
   loadEmployees()
+  loadSales()
 
   form.value = emptyForm()
   errors.value = {}
@@ -616,7 +693,7 @@ function changeCustomer() {
 
 function changeEmployee() {
   const employee = employees.value.find(
-    item => item._id === form.value.employeeId
+    item => String(item._id) === String(form.value.employeeId)
   )
 
   form.value.branchId = employee?.branchId ?? ''
@@ -637,6 +714,10 @@ function validateForm() {
 
   if (!form.value.employeeId || !form.value.branchId) {
     errors.value.employeeId = true
+  }
+
+  if (!form.value.saleId) {
+    errors.value.saleId = true
   }
 
   if (Number(form.value.receive) <= 0) {
@@ -660,8 +741,12 @@ function saveReceipt() {
     item => String(item._id) === String(form.value.employeeId)
   )
 
-  if (!customer || !employee) {
-    ElMessage.error('Customer or employee not found')
+  const sale = sales.value.find(
+    item => String(item._id) === String(form.value.saleId)
+  )
+
+  if (!customer || !employee || !sale) {
+    ElMessage.error('Customer, employee or sale not found')
     return
   }
 
@@ -669,6 +754,7 @@ function saveReceipt() {
     _id: nextReceiptId(),
     tranDate: form.value.tranDate,
     branchId: form.value.branchId,
+    saleId: form.value.saleId,
     customerId: form.value.customerId,
     customerName: customer.name,
     employeeId: form.value.employeeId,

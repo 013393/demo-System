@@ -172,21 +172,16 @@ function hold() {
         </tbody>
       </table>
     </div>
-
     <div class="mt-4 grid shrink-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
-
       <div class="grid content-start gap-2 self-end sm:grid-cols-2">
-
         <button
           type="button"
           @click="save"
           :disabled="!items.length"
-          class="flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
-        >
+          class="flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40">
           <Save :size="17" />
           Save
         </button>
-
         <button
           type="button"
           @click="pay"
@@ -196,7 +191,6 @@ function hold() {
           <CreditCard :size="17" />
           Pay
         </button>
-
         <button
           type="button"
           @click="hold"
@@ -206,7 +200,6 @@ function hold() {
           <Pause :size="17" />
           Hold
         </button>
-
         <button
           type="button"
           @click="emit('clear')"
@@ -215,22 +208,17 @@ function hold() {
           <X :size="17" />
           Cancel
         </button>
-
       </div>
-
       <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
         <div class="space-y-3 text-sm">
-
           <div class="flex items-center justify-between gap-2">
             <span class="text-slate-600">Sub Total</span>
             <strong class="text-slate-800">
               {{ formatPrice(subTotal) }} ៛
             </strong>
           </div>
-
           <div class="flex items-center justify-between gap-2">
             <span class="text-slate-600">Discount</span>
-
             <div class="flex items-center gap-1">
               <button
                 type="button"
@@ -240,7 +228,6 @@ function hold() {
               >
                 %
               </button>
-
               <button
                 type="button"
                 @click="discountType = '៛'"
@@ -249,7 +236,6 @@ function hold() {
               >
                 ៛
               </button>
-
               <input
                 v-model.number="discountValue"
                 type="number"
@@ -258,57 +244,23 @@ function hold() {
               />
             </div>
           </div>
-
           <div class="flex items-center justify-between gap-2">
             <span class="text-slate-600">Total Discount</span>
             <strong class="text-red-600">
               -{{ formatPrice(discount) }} ៛
             </strong>
           </div>
-
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-slate-600">Total Tax</span>
-            <strong>0 ៛</strong>
-          </div>
-
           <div class="flex items-center justify-between gap-2 border-t border-slate-200 pt-3">
             <span class="font-bold text-slate-800">Total</span>
             <strong class="text-lg text-blue-700">
               {{ formatPrice(total) }} ៛
             </strong>
           </div>
-
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-slate-600">Total Received</span>
-            <strong>{{ formatPrice(received) }} ៛</strong>
-          </div>
-
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-slate-600">Remaining</span>
-            <strong class="text-orange-600">
-              {{ formatPrice(remaining) }} ៛
-            </strong>
-          </div>
-
-          <div class="flex items-center justify-between border-t border-slate-200 pt-3">
-            <span class="font-semibold text-slate-700">Status</span>
-
-            <span
-              :class="{
-                'bg-red-100 text-red-700': status === 'Open',
-                'bg-amber-100 text-amber-700': status === 'Partial',
-                'bg-emerald-100 text-emerald-700': status === 'Closed'
-              }"
-              class="rounded-full px-3 py-1 text-xs font-bold"
-            >
-              {{ status }}
-            </span>
+          
           </div>
 
         </div>
       </div>
-    </div>
-
   </section>
 </template>
 <style>

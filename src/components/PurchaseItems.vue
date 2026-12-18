@@ -1,4 +1,3 @@
-
 <script setup>
 import { computed, ref, nextTick, onMounted, onUnmounted } from 'vue'
 import {
@@ -7,7 +6,6 @@ import {
   XCircle,
   Menu
 } from 'lucide-vue-next'
-
 const props = defineProps({
   purchase: {
     type: Object,
@@ -18,26 +16,23 @@ const props = defineProps({
     default: () => []
   }
 })
-
 const emit = defineEmits(['save', 'cancel', 'add-item'])
-
 const openDropdown = ref({})
 const activeIndex = ref({})
 const inputRefs = ref({})
 const dropdownPositions = ref({})
-
 const fallbackProducts = [
   { _id: 'ITM001', name: 'Coca Cola', categoryId: 'CAT002', unitId: 'UNT002', cost: 2000, status: 'Active' },
   { _id: 'ITM002', name: 'Notebook', categoryId: 'CAT001', unitId: 'UNT001', cost: 1500, status: 'Active' },
   { _id: 'ITM003', name: 'Mineral Water', categoryId: 'CAT002', unitId: 'UNT001', cost: 1000, status: 'Active' }
 ]
-
 if (!Array.isArray(props.purchase.items)) {
   props.purchase.items = []
 }
-
+if (props.purchase.discount === undefined || props.purchase.discount === null) {
+  props.purchase.discount = 0
+}
 const items = computed(() => props.purchase.items)
-
 const sourceProducts = computed(() => {
   if (props.products.length > 0) {
     return props.products
@@ -85,7 +80,6 @@ const units = computed(() => {
     return []
   }
 })
-
 function getProductId(product) {
   return String(
     product?._id ??
@@ -94,7 +88,6 @@ function getProductId(product) {
     ''
   )
 }
-
 function getProductName(product) {
   return String(
     product?.name ??
@@ -103,7 +96,6 @@ function getProductName(product) {
     ''
   )
 }
-
 function getProductCost(product) {
   return Number(
     product?.cost ??
@@ -112,17 +104,14 @@ function getProductCost(product) {
     0
   )
 }
-
 function getUnitName(product) {
   const unitId = product?.unitId ?? product?.uomId
 
   const unit = units.value.find(
     unit => String(unit?._id ?? unit?.id) === String(unitId)
   )
-
   return unit?.name || product?.uom || product?.unit || unitId || 'Piece'
 }
-
 function setInputRef(id, element) {
   if (element) {
     inputRefs.value[id] = element
@@ -130,32 +119,24 @@ function setInputRef(id, element) {
     delete inputRefs.value[id]
   }
 }
-
 function updateDropdownPosition(id) {
   const input = inputRefs.value[id]
 
   if (!input) return
-
   const rect = input.getBoundingClientRect()
-
   const screenWidth = window.innerWidth
   const screenHeight = window.innerHeight
-
   const width = Math.min(
     Math.max(rect.width, 260),
     screenWidth - 16
   )
-
   const left = Math.max(
     8,
     Math.min(rect.left, screenWidth - width - 8)
   )
-
   const spaceBelow = screenHeight - rect.bottom - 12
   const spaceAbove = rect.top - 12
-
   const openAbove = spaceBelow < 180 && spaceAbove > spaceBelow
-
   const maxHeight = Math.max(
     100,
     Math.min(288, openAbove ? spaceAbove : spaceBelow)
@@ -388,23 +369,9 @@ const totalDiscount = computed(() =>
   )
 )
 
-const totalTax = computed(() => {
-  const taxable = Math.max(
-    subTotal.value - totalDiscount.value,
-    0
-  )
-
-  const rate = Math.min(
-    Math.max(Number(props.purchase.taxRate) || 0, 0),
-    100
-  )
-
-  return (taxable * rate) / 100
-})
-
 const grandTotal = computed(() =>
   Math.max(
-    subTotal.value - totalDiscount.value + totalTax.value,
+    subTotal.value - totalDiscount.value,
     0
   )
 )
@@ -452,7 +419,6 @@ function handleSave() {
     memo: props.purchase.memo,
     totalQty: totalQty.value,
     subTotal: subTotal.value,
-    totalTax: totalTax.value,
     total: grandTotal.value
   })
 }
@@ -469,10 +435,8 @@ onUnmounted(() => {
   window.removeEventListener('resize', handleWindowScroll)
 })
 </script>
-
 <template>
   <div class="mt-6">
-
     <div class="mb-2 flex items-center justify-between">
       <h3 class="text-xs font-bold uppercase tracking-wide text-sky-500">
         ITEM: {{ purchase.currency || 'KHR' }}
@@ -482,10 +446,8 @@ onUnmounted(() => {
         Select or type item ({{ activeProducts.length }} available)
       </span>
     </div>
-
     <div class="overflow-x-auto overflow-y-visible rounded-lg border-y border-slate-200 pb-2">
       <table class="w-full min-w-[950px] border-collapse text-xs">
-
         <thead>
           <tr class="border-b border-slate-300 bg-slate-100 text-[15px] font-semibold uppercase text-slate-800">
             <th class="w-14 px-2 py-3 text-left">NO</th>
@@ -500,30 +462,20 @@ onUnmounted(() => {
             </th>
           </tr>
         </thead>
-
         <tbody class="divide-y divide-slate-100">
-
           <tr
             v-for="(row, index) in items"
             :key="row.id"
             class="hover:bg-slate-50"
           >
-
             <td class="px-2 py-2.5">
               <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-sky-100 font-semibold text-sky-600">
                 {{ index + 1 }}
               </span>
             </td>
-
             <td class="px-3 py-2.5">
-
-              <div
-                class="relative"
-                data-item-dropdown
-              >
-
+              <div class="relative" data-item-dropdown>
                 <div class="relative">
-
                   <input
                     :ref="el => setInputRef(row.id, el)"
                     :value="row.itemName"
@@ -539,7 +491,6 @@ onUnmounted(() => {
                     @keydown.escape="closeItemDropdown(row.id)"
                     class="h-9 w-full rounded border border-slate-200 bg-white px-2.5 pr-8 text-xs outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
                   />
-
                   <button
                     type="button"
                     tabindex="-1"
@@ -549,9 +500,7 @@ onUnmounted(() => {
                   >
                     <ChevronDown :size="14" />
                   </button>
-
                 </div>
-
                 <Teleport to="body">
                   <div
                     v-if="openDropdown[row.id]"
@@ -559,13 +508,11 @@ onUnmounted(() => {
                     :style="dropdownPositions[row.id]"
                     class="overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-2xl"
                   >
-
                     <div class="sticky top-0 border-b border-slate-100 bg-slate-50 px-3 py-2">
                       <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                         Available Products ({{ filteredProducts(row).length }})
                       </span>
                     </div>
-
                     <button
                       v-for="(product, productIndex) in filteredProducts(row)"
                       :key="getProductId(product) || productIndex"
@@ -578,7 +525,6 @@ onUnmounted(() => {
                           : 'hover:bg-sky-50'
                       ]"
                     >
-
                       <div class="min-w-0">
                         <p class="truncate text-xs font-semibold text-slate-700">
                           {{ getProductName(product) }}
@@ -598,9 +544,7 @@ onUnmounted(() => {
                           {{ getUnitName(product) }}
                         </p>
                       </div>
-
                     </button>
-
                     <div
                       v-if="filteredProducts(row).length === 0"
                       class="px-3 py-6 text-center"
@@ -613,28 +557,22 @@ onUnmounted(() => {
                         Try another item name or ID
                       </p>
                     </div>
-
                   </div>
                 </Teleport>
-
               </div>
-
               <p
                 v-if="row.itemId"
                 class="mt-1 px-1 text-[10px] text-emerald-600"
               >
                 ID: {{ row.itemId }}
               </p>
-
               <p
                 v-else-if="row.itemName"
                 class="mt-1 px-1 text-[10px] text-amber-500"
               >
                 Manual Item
               </p>
-
             </td>
-
             <td class="px-2 py-2.5">
               <input
                 v-model="row.memo"
@@ -643,7 +581,6 @@ onUnmounted(() => {
                 class="h-8 w-full rounded border border-transparent px-2 text-center text-xs outline-none focus:border-sky-300"
               />
             </td>
-
             <td class="px-2 py-2.5">
               <input
                 v-model.number="row.qty"
@@ -653,7 +590,6 @@ onUnmounted(() => {
                 class="no-spinner h-8 w-full rounded border border-transparent px-2 text-center text-xs outline-none focus:border-sky-300"
               />
             </td>
-
             <td class="px-2 py-2.5">
               <input
                 v-model="row.uom"
@@ -662,7 +598,6 @@ onUnmounted(() => {
                 class="h-8 w-full rounded border border-transparent px-2 text-center text-xs outline-none focus:border-sky-300"
               />
             </td>
-
             <td class="px-2 py-2.5">
               <input
                 v-model.number="row.cost"
@@ -672,32 +607,27 @@ onUnmounted(() => {
                 class="no-spinner h-8 w-full rounded border border-transparent px-2 text-right text-xs outline-none focus:border-sky-300"
               />
             </td>
-
             <td class="px-3 py-2.5 text-right font-semibold text-slate-700">
               {{ formatNum(rowAmount(row)) }}
             </td>
-
             <td class="px-2 py-2.5 text-center">
-              <button
-                type="button"
-                @click="removeRow(row.id)"
-                class="text-rose-400 transition hover:text-rose-600"
-                title="Remove row"
-              >
-                <XCircle :size="15" />
-              </button>
-            </td>
-
+  <button
+    v-if="items.length > 1"
+    type="button"
+    @click="removeRow(row.id)"
+    class="text-rose-400 transition hover:text-rose-600"
+    title="Remove row"
+  >
+    <XCircle :size="15" />
+  </button>
+</td>
           </tr>
-
         </tbody>
       </table>
     </div>
 
     <div class="mt-3 flex items-center justify-between">
-
       <div class="inline-flex overflow-hidden rounded">
-
         <button
           type="button"
           @click="addRow"
@@ -714,17 +644,14 @@ onUnmounted(() => {
         >
           <ChevronDown :size="14" />
         </button>
-
       </div>
 
       <span class="rounded bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-500">
         Total Qty: {{ totalQty }}
       </span>
-
     </div>
 
     <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
-
       <div class="lg:col-span-8">
         <textarea
           v-model="purchase.memo"
@@ -735,7 +662,6 @@ onUnmounted(() => {
       </div>
 
       <div class="flex flex-col justify-between lg:col-span-4">
-
         <div class="rounded border border-slate-200 bg-white px-3.5 py-2.5 text-xs">
 
           <div class="flex items-center justify-between py-1.5">
@@ -743,29 +669,35 @@ onUnmounted(() => {
             <span class="font-semibold">{{ formatNum(subTotal) }}</span>
           </div>
 
-          <div class="flex items-center justify-between py-1.5">
-            <span class="font-medium text-amber-500">Total Discount</span>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2 pt-1">
+            <span class="font-medium text-amber-500">Discount</span>
+
+            <input
+              v-model.number="purchase.discount"
+              type="number"
+              min="0"
+              :max="subTotal"
+              step="any"
+              placeholder="Enter discount"
+              class="no-spinner h-8 w-32 rounded border border-slate-200 px-2 text-right text-xs outline-none focus:border-sky-400"
+            />
+          </div>
+
+          <div class="flex items-center justify-between border-b border-slate-100 py-1.5">
+            <span class="font-medium text-slate-600">Total Discount</span>
             <span class="font-semibold">{{ formatNum(totalDiscount) }}</span>
           </div>
 
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2 pt-1">
-            <span class="font-medium text-emerald-600">Total Tax</span>
-            <span class="font-semibold">{{ formatNum(totalTax) }}</span>
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
+          <div class="flex items-center justify-between border-t border-slate-100 pt-2">
             <span class="font-bold">Total</span>
             <span class="font-bold text-sky-600">
               {{ formatNum(grandTotal) }}
             </span>
           </div>
-
         </div>
 
         <div class="mt-3 flex items-center justify-end gap-2">
-
           <div class="inline-flex overflow-hidden rounded">
-
             <button
               type="button"
               @click="handleSave"
@@ -781,7 +713,6 @@ onUnmounted(() => {
             >
               <ChevronDown :size="14" />
             </button>
-
           </div>
 
           <button
@@ -791,12 +722,9 @@ onUnmounted(() => {
           >
             Cancel
           </button>
-
         </div>
-
       </div>
     </div>
-
   </div>
 </template>
 
