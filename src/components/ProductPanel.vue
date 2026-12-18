@@ -164,41 +164,40 @@ function fieldClass(error) {
         </p>
       </div>
 
-   <div class="min-w-0">
-  <div class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-slate-700">
-    <span>* Tran Type</span>
+      <div class="min-w-0">
+        <div class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-slate-700">
+          <span>* Tran Type</span>
 
-    <div class="flex h-10 items-center gap-5">
-      <label class="flex cursor-pointer items-center gap-2 font-normal">
-        <input
-          v-model="form.tranType"
-          type="radio"
-          value="Cash_Sale"
-          class="h-4 w-4 accent-blue-600"
-        />
-        Cash Sale
-      </label>
+          <div class="flex h-10 min-w-0 items-center gap-6">
+            <label class="flex shrink-0 cursor-pointer items-center gap-2 font-normal">
+              <input
+                v-model="form.tranType"
+                type="radio"
+                value="Cash_Sale"
+                class="h-4 w-4 accent-blue-600"
+              />
+              <span class="whitespace-nowrap">Cash Sale</span>
+            </label>
 
-      <label class="flex cursor-pointer items-center gap-2 font-normal">
-        <input
-          v-model="form.tranType"
-          type="radio"
-          value="Invoice"
-          class="h-4 w-4 accent-blue-600"
-        />
-        Invoice
-      </label>
-    </div>
-  </div>
+            <label class="flex shrink-0 cursor-pointer items-center gap-2 font-normal">
+              <input
+                v-model="form.tranType"
+                type="radio"
+                value="Invoice"
+                class="h-4 w-4 accent-blue-600"
+              />
+              <span class="whitespace-nowrap">Invoice</span>
+            </label>
+          </div>
+        </div>
 
-  <p v-if="errors.tranType" class="mt-1 pl-[113px] text-xs text-red-500">
-    {{ errors.tranType }}
-  </p>
-</div>
         <p v-if="errors.tranType" class="mt-1 pl-[113px] text-xs text-red-500">
           {{ errors.tranType }}
         </p>
       </div>
+
+    </div>
+
     <div class="flex shrink-0 gap-2 overflow-x-auto pb-1">
       <button
         v-for="c in categories"
