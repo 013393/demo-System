@@ -1,8 +1,6 @@
-
 <template>
-  <div class="flex h-screen w-full overflow-hidden bg-slate-100">
+  <div v-if="route.meta.requiresAuth" class="flex h-screen w-full overflow-hidden bg-slate-100">
     <Sidebar />
-
     <div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <Navbar :title="pageTitle" />
 
@@ -13,15 +11,13 @@
       </main>
     </div>
   </div>
+  <RouterView v-else />
 </template>
-
 <script setup>
 import { computed } from 'vue'
 import { useRoute, RouterView } from 'vue-router'
 import Sidebar from './components/Sidebar.vue'
 import Navbar from './components/Navbar.vue'
-
 const route = useRoute()
-
 const pageTitle = computed(() => route.name?.toString() || 'Dashboard')
 </script>

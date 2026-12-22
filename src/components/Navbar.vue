@@ -20,7 +20,7 @@
     </div>
 
     <div class="flex items-center gap-3">
-      <el-dropdown trigger="click" placement="bottom-end">
+      <el-dropdown trigger="click" placement="bottom-end" @command="handleCommand">
         <div class="flex items-center gap-3 cursor-pointer outline-none">
           <el-avatar :size="40" class="bg-blue-600">
             <el-icon :size="22" color="white">
@@ -30,11 +30,11 @@
 
           <div class="hidden sm:block">
             <p class="text-sm font-semibold text-slate-800">
-              L>S>N
+              {{ currentUser?.name || 'User' }}
             </p>
 
             <p class="text-xs text-slate-500">
-              Administrator
+              {{ currentUser?.role || 'Administrator' }}
             </p>
           </div>
 
@@ -45,17 +45,17 @@
 
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item>
+            <el-dropdown-item command="profile">
               <el-icon><User /></el-icon>
               Profile
             </el-dropdown-item>
 
-            <el-dropdown-item>
+            <el-dropdown-item command="settings">
               <el-icon><Setting /></el-icon>
               Settings
             </el-dropdown-item>
 
-            <el-dropdown-item divided>
+            <el-dropdown-item divided command="logout">
               <el-icon><SwitchButton /></el-icon>
               Logout
             </el-dropdown-item>
@@ -67,6 +67,8 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
+import { ElMessageBox, ElMessage } from 'element-plus'
 import {
   Monitor,
   UserFilled,
@@ -75,6 +77,7 @@ import {
   Setting,
   SwitchButton
 } from '@element-plus/icons-vue'
+import { currentUser, logoutUser } from '../auth/auth'
 
 defineProps({
   title: {
@@ -82,4 +85,32 @@ defineProps({
     default: 'Dashboard'
   }
 })
+
+const router = useRouter()
+
+function handleCommand(command) {
+  if (command === 'settings') {
+    router.push('/settings')
+  }
+
+  if (command === 'profile') {
+    ElMessage.info(currentUser.value?.email || '')
+  }
+
+  if (command === 'logout') {
+    ElMessageBox.confirm(
+      'Are you sure you want to logout?',
+      'Logout Confirmation',
+      {
+        confirmButtonText: 'Logout',
+        cancelButtonText: 'Cancel',
+        type: 'warning'
+      }
+    ).then(() => {
+      logoutUser()
+      router.push('/login')
+      ElMessage.success('Logout successful')
+    }).catch(() => {})
+  }
+}
 </script>

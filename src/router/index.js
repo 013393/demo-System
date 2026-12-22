@@ -1,4 +1,7 @@
+
 import { createRouter, createWebHistory } from 'vue-router'
+import { currentUser } from '../auth/auth'
+
 import Dashboard from '../views/Dashboard.vue'
 import Employees from '../views/Employees.vue'
 import Customers from '../views/Customers.vue'
@@ -11,7 +14,8 @@ import Purchases from '../views/Purchases.vue'
 import Vendors from '../views/Vendors.vue'
 import Payment from '../views/Payment.vue'
 import Settings from '../views/Settings.vue'
-
+import Login from '../views/Login.vue'
+import Register from '../views/Register.vue'
 
 const routes = [
   {
@@ -19,71 +23,110 @@ const routes = [
     redirect: '/dashboard'
   },
   {
+    path: '/login',
+    name: 'Login',
+    component: Login,
+    meta: { guestOnly: true }
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: Register,
+    meta: { guestOnly: true }
+  },
+  {
     path: '/dashboard',
     name: 'Dashboard',
-    component: Dashboard
+    component: Dashboard,
+    meta: { requiresAuth: true }
   },
   {
     path: '/employees',
     name: 'Employees',
-    component: Employees
+    component: Employees,
+    meta: { requiresAuth: true }
   },
   {
     path: '/customers',
     name: 'Customers',
-    component: Customers
+    component: Customers,
+    meta: { requiresAuth: true }
   },
   {
     path: '/categories',
     name: 'Categories',
-    component: Categories
+    component: Categories,
+    meta: { requiresAuth: true }
   },
   {
     path: '/units',
     name: 'Units',
-    component: Units
+    component: Units,
+    meta: { requiresAuth: true }
   },
   {
     path: '/items',
     name: 'Items',
-    component: Items
+    component: Items,
+    meta: { requiresAuth: true }
   },
   {
     path: '/sales',
     name: 'Sales',
-    component: Sales
+    component: Sales,
+    meta: { requiresAuth: true }
   },
   {
     path: '/receipts',
     name: 'Receipts',
-    component: Receipts
+    component: Receipts,
+    meta: { requiresAuth: true }
   },
-    {
-  path: '/purchases',
-  name:'purchaes',
-  component: Purchases
-},
+  {
+    path: '/purchases',
+    name: 'Purchases',
+    component: Purchases,
+    meta: { requiresAuth: true }
+  },
   {
     path: '/vendors',
     name: 'Vendors',
-    component: Vendors
+    component: Vendors,
+    meta: { requiresAuth: true }
   },
   {
     path: '/payments',
     name: 'Payments',
-    component: Payment
+    component: Payment,
+    meta: { requiresAuth: true }
   },
   {
     path: '/settings',
     name: 'Settings',
-    component: Settings
+    component: Settings,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/dashboard'
   }
-
 ]
 
 const router = createRouter({
   history: createWebHistory(),
   routes
+})
+
+router.beforeEach((to) => {
+  const isLoggedIn = !!currentUser.value
+
+  if (to.meta.requiresAuth && !isLoggedIn) {
+    return '/login'
+  }
+
+  if (to.meta.guestOnly && isLoggedIn) {
+    return '/dashboard'
+  }
 })
 
 export default router
