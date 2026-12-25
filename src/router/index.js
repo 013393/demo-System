@@ -13,6 +13,7 @@ import Receipts from '../views/Receipts.vue'
 import Purchases from '../views/Purchases.vue'
 import Vendors from '../views/Vendors.vue'
 import Payment from '../views/Payment.vue'
+import CustomerPayments from '../views/CustomerPayments.vue'
 import Settings from '../views/Settings.vue'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
@@ -98,6 +99,12 @@ const routes = [
     path: '/payments',
     name: 'Payments',
     component: Payment,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/customer-payments',
+    name: 'CustomerPayments',
+    component: CustomerPayments,
     meta: { requiresAuth: true }
   },
   {

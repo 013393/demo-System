@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-6 pb-8">
+  <div class="space-y-6 pb-8 mx-2">
     <el-form
       ref="settingsForm"
       :model="settings"

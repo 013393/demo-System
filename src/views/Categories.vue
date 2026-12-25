@@ -1,47 +1,71 @@
 <template>
   <div class="space-y-6">
-    <div class="flex justify-between items-center">
-      <div>
-        <p class="text-gray-500 mt-1">
-          Manage your product categories
-        </p>
-      </div>
-
-      <el-button type="primary" @click="openAdd">
-        <el-icon><Plus /></el-icon>
-        Add Category
-      </el-button>
+    <div>
+      <p class="text-gray-500 mt-1">
+        Manage your product categories
+      </p>
     </div>
+  <div class="bg-white px-4 py-5 rounded-xl shadow-sm  mx-2">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <el-button type="primary" @click="openAdd">
+          <el-icon><Plus /></el-icon>
+          Add Category
+        </el-button>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <el-input
+            v-model="search"
+            placeholder="Search category..."
+            clearable
+            class="w-full sm:!w-80">
+            <template #prefix>
+              <el-icon><Search /></el-icon>
+            </template>
+          </el-input>
 
-    <div class="bg-white p-5 rounded-xl shadow-sm">
-      <div class="flex justify-between mb-5">
-        <el-input
-          v-model="search"
-          placeholder="Search category..."
-          clearable
-          class="max-w-sm"
-        >
-          <template #prefix>
-            <el-icon><Search /></el-icon>
-          </template>
-        </el-input>
+          <el-tag type="info" class="!h-8 !px-3">
+            Total: {{ filteredCategories.length }} Categories
+          </el-tag>
+        </div>
 
-        <el-tag type="info">
-          Total: {{ filteredCategories.length }} Categories
-        </el-tag>
       </div>
 
-      <el-table :data="filteredCategories" stripe border>
-        <el-table-column prop="_id" label="ID" width="150" />
-        <el-table-column prop="name" label="Category Name" min-width="200" />
+      <el-table
+        :data="filteredCategories"
+        stripe
+        border
+        class="w-full"
+      >
+        <el-table-column
+          prop="_id"
+          label="ID"
+          width="150"
+        />
 
-        <el-table-column label="Action" width="180" fixed="right">
+        <el-table-column
+          prop="name"
+          label="Category Name"
+          min-width="200"
+        />
+
+        <el-table-column
+          label="Action"
+          width="180"
+          fixed="right"
+        >
           <template #default="scope">
-            <el-button type="primary" link @click="openEdit(scope.row)">
+            <el-button
+              type="primary"
+              link
+              @click="openEdit(scope.row)"
+            >
               Edit
             </el-button>
 
-            <el-button type="danger" link @click="deleteCategory(scope.row._id)">
+            <el-button
+              type="danger"
+              link
+              @click="deleteCategory(scope.row._id)"
+            >
               Delete
             </el-button>
           </template>
@@ -57,6 +81,7 @@
       v-model="dialogVisible"
       :title="isEdit ? 'Edit Category' : 'Add Category'"
       width="450px"
+      :close-on-click-modal="false"
       @closed="resetForm"
     >
       <el-form
@@ -66,11 +91,15 @@
         label-position="top"
         status-icon
       >
-        <el-form-item label="Category Name" prop="name">
+        <el-form-item
+          label="Category Name"
+          prop="name"
+        >
           <el-input
             v-model="form.name"
             placeholder="Enter category name"
             clearable
+            @keyup.enter="saveCategory"
           />
         </el-form-item>
       </el-form>
@@ -80,7 +109,10 @@
           Cancel
         </el-button>
 
-        <el-button type="primary" @click="saveCategory">
+        <el-button
+          type="primary"
+          @click="saveCategory"
+        >
           Save
         </el-button>
       </template>
@@ -130,15 +162,23 @@ const rules = {
 watch(
   categories,
   newCategories => {
-    localStorage.setItem('categories', JSON.stringify(newCategories))
-    window.dispatchEvent(new Event('categories-updated'))
+    localStorage.setItem(
+      'categories',
+      JSON.stringify(newCategories)
+    )
+
+    window.dispatchEvent(
+      new Event('categories-updated')
+    )
   },
   { deep: true }
 )
 
 const filteredCategories = computed(() => {
   return categories.value.filter(category =>
-    category.name.toLowerCase().includes(search.value.toLowerCase())
+    String(category.name || '')
+      .toLowerCase()
+      .includes(search.value.toLowerCase().trim())
   )
 })
 
@@ -155,11 +195,20 @@ function openAdd() {
 
 function openEdit(category) {
   isEdit.value = true
-  form.value = { ...category }
+
+  form.value = {
+    ...category
+  }
+
   dialogVisible.value = true
 }
 
 function resetForm() {
+  form.value = {
+    _id: '',
+    name: ''
+  }
+
   formRef.value?.clearValidate()
 }
 
@@ -172,8 +221,8 @@ async function saveCategory() {
     const name = form.value.name.trim()
 
     const duplicate = categories.value.some(category =>
-      category.name.toLowerCase() === name.toLowerCase() &&
-      category._id !== form.value._id
+      String(category.name).toLowerCase() === name.toLowerCase() &&
+      String(category._id) !== String(form.value._id)
     )
 
     if (duplicate) {
@@ -183,7 +232,8 @@ async function saveCategory() {
 
     if (isEdit.value) {
       const index = categories.value.findIndex(
-        category => category._id === form.value._id
+        category =>
+          String(category._id) === String(form.value._id)
       )
 
       if (index !== -1) {
@@ -192,8 +242,18 @@ async function saveCategory() {
 
       ElMessage.success('Category updated successfully')
     } else {
+      const usedIds = categories.value.map(
+        category => Number(category._id)
+      )
+
+      let newId = 1
+
+      while (usedIds.includes(newId)) {
+        newId++
+      }
+
       categories.value.push({
-      _id: categories.value.length + 1,
+        _id: newId,
         name
       })
 
@@ -215,12 +275,15 @@ function deleteCategory(id) {
       cancelButtonText: 'Cancel',
       type: 'warning'
     }
-  ).then(() => {
-    categories.value = categories.value.filter(
-      category => category._id !== id
-    )
+  )
+    .then(() => {
+      categories.value = categories.value.filter(
+        category =>
+          String(category._id) !== String(id)
+      )
 
-    ElMessage.success('Category deleted successfully')
-  }).catch(() => {})
+      ElMessage.success('Category deleted successfully')
+    })
+    .catch(() => {})
 }
 </script>

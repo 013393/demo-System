@@ -6,13 +6,13 @@
           Manage products and services
         </p>
       </div>
-      <el-button type="primary" @click="openAdd">
+    </div>
+    <div class="bg-white p-5 rounded-xl shadow-sm mx-2">
+      <div class="flex justify-between mb-5">
+         <el-button type="primary" @click="openAdd">
         <el-icon><Plus /></el-icon>
         Add Item
       </el-button>
-    </div>
-    <div class="bg-white p-5 rounded-xl shadow-sm">
-      <div class="flex justify-between mb-5">
         <el-input
           v-model="search"
           placeholder="Search item..."

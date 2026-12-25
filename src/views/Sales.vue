@@ -1,4 +1,3 @@
-
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -52,6 +51,57 @@ function loadLocalData(key) {
   } catch {
     return []
   }
+}
+
+function saveLocalData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data))
+}
+
+function getNextId(data) {
+  const maxId = data.reduce((max, item) => {
+    const id = Number(item._id || item.id || 0)
+    return Number.isFinite(id) ? Math.max(max, id) : max
+  }, 0)
+
+  return maxId + 1
+}
+
+function findCustomer(id) {
+  return customers.value.find(customer =>
+    String(customer._id || customer.id || customer.customerId) === String(id)
+  )
+}
+
+function findEmployee(id) {
+  return employees.value.find(employee =>
+    String(employee._id || employee.id || employee.employeeId) === String(id)
+  )
+}
+
+function createReceipt(payment, receipts) {
+  const exists = receipts.some(receipt =>
+    String(receipt.paymentId) === String(payment._id)
+  )
+
+  if (exists) return
+
+  const customer = findCustomer(payment.customerId)
+  const employee = findEmployee(payment.employeeId)
+
+  receipts.push({
+    _id: getNextId(receipts),
+    paymentId: payment._id,
+    saleId: payment.saleId,
+    tranDate: payment.paymentDate,
+    customerId: payment.customerId,
+    customerName: customer?.name || customer?.customerName || '',
+    employeeId: payment.employeeId,
+    employeeName: employee?.name || employee?.employeeName || '',
+    branchId: payment.branchId || '',
+    receive: Number(payment.amount || 0),
+    discount: 0,
+    memo: payment.memo || ''
+  })
 }
 
 onMounted(() => {
@@ -109,11 +159,13 @@ function updatePrice(payload) {
 
   item.price = Math.max(0, price || 0)
 }
+
 function removeItem(rowId) {
   cart.value = cart.value.filter(row =>
     row.rowId !== rowId
   )
 }
+
 function clearCart() {
   cart.value = []
   form.value.totalReceived = 0
@@ -158,37 +210,52 @@ function submitSale(totals, action = 'save') {
   const discount = Number(totals.discount || 0)
   const total = Math.max(0, subTotal - discount)
 
-  const received = Math.min(
-    Math.max(0, Number(form.value.totalReceived || 0)),
-    total
-  )
+  let received = 0
+
+  if (action === 'pay') {
+    received = total
+  } else if (action === 'save') {
+    received = Math.max(0, Number(form.value.totalReceived || 0))
+  }
+
+  if (received > total) {
+    ElMessage.error('Received amount cannot exceed total amount')
+    return
+  }
+
+  const balance = Math.max(0, total - received)
 
   let status = 'Open'
 
-  if (action === 'hold') {
-    status = 'Open'
-  } else if (received >= total && total > 0) {
+  if (balance <= 0 && total > 0) {
     status = 'Closed'
   } else if (received > 0) {
     status = 'Partial'
   }
 
   const now = new Date()
+  const sales = loadLocalData('sales')
+  const customerPayments = loadLocalData('customerPayments')
+  const receipts = loadLocalData('receipts')
+
+  const saleId = getNextId(sales)
 
   const transaction = {
-    tranDate: new Date(`${form.value.tranDate}T00:00:00`),
+    _id: saleId,
+    tranDate: new Date(`${form.value.tranDate}T00:00:00`).toISOString(),
     employeeId: form.value.employeeId,
     customerId: form.value.customerId,
     subTotal,
     discount,
     total,
-    status,
-    statusDate: {
-      open: status === 'Open' ? now : null,
-      partial: status === 'Partial' ? now : null,
-      closed: status === 'Closed' ? now : null
-    },
     totalReceived: action === 'hold' ? 0 : received,
+    balance: action === 'hold' ? total : balance,
+    status: action === 'hold' ? 'Open' : status,
+    statusDate: {
+      open: status === 'Open' || action === 'hold' ? now.toISOString() : null,
+      partial: status === 'Partial' ? now.toISOString() : null,
+      closed: status === 'Closed' ? now.toISOString() : null
+    },
     branchId: selectedEmployee.value?.branchId || '',
     tranType: form.value.tranType,
     items: cart.value.map(item => ({
@@ -200,14 +267,40 @@ function submitSale(totals, action = 'save') {
     }))
   }
 
-  console.log('Sale Transaction:', transaction)
+  sales.push(transaction)
+
+  if (action !== 'hold' && received > 0) {
+    const payment = {
+      _id: getNextId(customerPayments),
+      saleId,
+      customerId: form.value.customerId,
+      employeeId: form.value.employeeId,
+      amount: received,
+      paymentDate: now.toISOString(),
+      branchId: selectedEmployee.value?.branchId || '',
+      paymentType: 'Sale Payment',
+      memo: action === 'pay' ? 'Full payment' : 'Initial sale payment'
+    }
+
+    customerPayments.push(payment)
+
+    createReceipt(payment, receipts)
+  }
+
+  saveLocalData('sales', sales)
+  saveLocalData('customerPayments', customerPayments)
+  saveLocalData('receipts', receipts)
+
+  window.dispatchEvent(new Event('sales-updated'))
+  window.dispatchEvent(new Event('customer-payments-updated'))
+  window.dispatchEvent(new Event('receipts-updated'))
 
   if (action === 'hold') {
     ElMessage.success('Sale held successfully')
   } else if (action === 'pay') {
-    ElMessage.success('Payment completed successfully')
+    ElMessage.success('Payment and receipt created successfully')
   } else {
-    ElMessage.success('Sale saved successfully')
+    ElMessage.success('Sale and receipt saved successfully')
   }
 
   clearCart()
@@ -228,7 +321,6 @@ function hold(totals) {
 
 <template>
   <div class="grid h-full min-h-0 w-full min-w-0 grid-cols-1 grid-rows-[minmax(420px,0.9fr)_minmax(420px,1.1fr)] gap-3 overflow-y-auto p-2 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:grid-rows-1 xl:overflow-hidden">
-
     <section class="min-h-[420px] min-w-0 overflow-hidden xl:min-h-0">
       <ProductPanel
         :products="products"
@@ -252,6 +344,5 @@ function hold(totals) {
         @clear="clearCart"
       />
     </section>
-
   </div>
 </template>

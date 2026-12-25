@@ -1,22 +1,11 @@
-
 <template>
   <div class="space-y-6">
     <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
       <div>
-        <h1 class="flex items-center gap-2 text-2xl font-bold text-slate-800">
-          <el-icon :size="25" class="text-blue-600">
-            <Wallet />
-          </el-icon>
-          Payment Management
-        </h1>
         <p class="mt-1 text-gray-500">Manage vendor payments</p>
       </div>
-      <el-button type="primary" @click="openAdd">
-        <el-icon class="mr-1"><Plus /></el-icon>
-        Add Payment
-      </el-button>
     </div>
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3 mx-2">
       <div class="rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
         <div class="flex items-center justify-between">
           <div>
@@ -57,8 +46,12 @@
         </div>
       </div>
     </div>
-    <div class="rounded-xl bg-white p-5 shadow-sm">
+    <div class="rounded-xl bg-white p-5 shadow-sm mx-2">
       <div class="mb-5 flex flex-col justify-between gap-4 md:flex-row">
+        <el-button type="primary" @click="openAdd">
+        <el-icon class="mr-1"><Plus /></el-icon>
+        Add Payment
+      </el-button>
         <el-input
           v-model="search"
           placeholder="Search payment..."

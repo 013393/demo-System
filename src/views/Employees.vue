@@ -1,4 +1,3 @@
-
 <template>
   <div class="space-y-6">
     <div class="flex justify-between items-center">
@@ -7,32 +6,27 @@
           Manage your employees
         </p>
       </div>
-
-      <el-button type="primary" @click="openAdd">
+    </div>
+    <div class="bg-white p-5 rounded-xl shadow-sm mx-2">
+      <div class="flex justify-between items-center mb-5">
+         <el-button type="primary" @click="openAdd">
         <el-icon class="mr-1"><Plus /></el-icon>
         Add Employee
       </el-button>
-    </div>
-
-    <div class="bg-white p-5 rounded-xl shadow-sm">
-      <div class="flex justify-between items-center mb-5">
         <el-input
           v-model="search"
           placeholder="Search employee..."
           clearable
-          class="max-w-sm"
-        >
+          class="max-w-sm">
           <template #prefix>
             <el-icon><Search /></el-icon>
           </template>
         </el-input>
-
         <el-tag type="info">
           <el-icon class="mr-1"><User /></el-icon>
           Total: {{ filteredEmployees.length }} Employees
         </el-tag>
       </div>
-
       <el-table :data="filteredEmployees" stripe border>
         <el-table-column prop="_id" label="ID" width="100">
           <template #default="scope">
@@ -41,25 +35,21 @@
             </span>
           </template>
         </el-table-column>
-
         <el-table-column
           prop="name"
           label="Employee Name"
-          min-width="180"
-        >
+          min-width="180">
           <template #default="scope">
             <div class="flex items-center gap-2">
               <el-avatar :size="30" class="bg-blue-100 text-blue-600">
                 <el-icon><User /></el-icon>
               </el-avatar>
-
               <span class="font-medium text-slate-700">
                 {{ scope.row.name }}
               </span>
             </div>
           </template>
         </el-table-column>
-
         <el-table-column label="Telephone" min-width="150">
           <template #default="scope">
             <div class="flex items-center gap-2 text-slate-600">
@@ -70,7 +60,6 @@
             </div>
           </template>
         </el-table-column>
-
         <el-table-column label="Branch ID" min-width="130">
           <template #default="scope">
             <div class="flex items-center gap-2 text-slate-600">
@@ -81,45 +70,37 @@
             </div>
           </template>
         </el-table-column>
-
         <el-table-column label="Status" width="120">
           <template #default="scope">
             <el-tag
               :type="scope.row.status === 'Active' ? 'success' : 'danger'"
-              effect="light"
-            >
+              effect="light">
               <el-icon class="mr-1">
                 <component
-                  :is="scope.row.status === 'Active' ? CircleCheck : CircleClose"
-                />
+                  :is="scope.row.status === 'Active' ? CircleCheck : CircleClose"/>
               </el-icon>
               {{ scope.row.status }}
             </el-tag>
           </template>
         </el-table-column>
-
         <el-table-column label="Action" width="180" fixed="right">
           <template #default="scope">
             <el-button
               type="primary"
               link
-              @click="openEdit(scope.row)"
-            >
+              @click="openEdit(scope.row)">
               <el-icon class="mr-1"><Edit /></el-icon>
               Edit
             </el-button>
-
             <el-button
               type="danger"
               link
-              @click="deleteEmployee(scope.row._id)"
-            >
+              @click="deleteEmployee(scope.row._id)">
               <el-icon class="mr-1"><Delete /></el-icon>
               Delete
             </el-button>
           </template>
         </el-table-column>
-
         <template #empty>
           <el-empty description="No employees found">
             <el-icon :size="40" class="text-slate-400">
@@ -129,63 +110,53 @@
         </template>
       </el-table>
     </div>
-
     <el-dialog
       v-model="dialogVisible"
       :title="isEdit ? 'Edit Employee' : 'Add Employee'"
       width="500px"
-      @closed="resetForm"
-    >
+      @closed="resetForm">
       <el-form
         ref="formRef"
         :model="form"
         :rules="rules"
         label-position="top"
-        status-icon
-      >
+        status-icon>
         <el-form-item label="Employee Name" prop="name">
           <el-input
             v-model="form.name"
             placeholder="Enter employee name"
-            clearable
-          >
+            clearable>
             <template #prefix>
               <el-icon><User /></el-icon>
             </template>
           </el-input>
         </el-form-item>
-
         <el-form-item label="Telephone">
           <el-input
             v-model="form.telephone"
             placeholder="Enter telephone (Optional)"
-            clearable
-          >
+            clearable>
             <template #prefix>
               <el-icon><Phone /></el-icon>
             </template>
           </el-input>
         </el-form-item>
-
         <el-form-item label="Status" prop="status">
           <el-radio-group v-model="form.status">
             <el-radio value="Active">
               Active
             </el-radio>
-
             <el-radio value="Inactive">
               Inactive
             </el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
-
       <template #footer>
         <el-button @click="dialogVisible = false">
           <el-icon class="mr-1"><Close /></el-icon>
           Cancel
         </el-button>
-
         <el-button type="primary" @click="saveEmployee">
           <el-icon class="mr-1">
             <component :is="isEdit ? Edit : Check" />
@@ -196,11 +167,9 @@
     </el-dialog>
   </div>
 </template>
-
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-
 import {
   Plus,
   Search,

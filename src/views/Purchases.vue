@@ -384,9 +384,8 @@ onUnmounted(() => {
   window.removeEventListener('vendors-updated', handleLocalUpdate)
 })
 </script>
-
 <template>
-  <div class="h-full min-h-0 w-full overflow-y-auto bg-slate-50 p-3 md:p-4">
+  <div class="h-full min-h-0 w-full overflow-y-auto bg-slate-50 mx-2">
     <div class="mx-auto w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700 shadow-sm md:p-4">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>

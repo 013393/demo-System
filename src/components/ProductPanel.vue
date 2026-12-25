@@ -87,21 +87,6 @@ function fieldClass(error) {
 
 <template>
   <section class="flex h-full min-h-0 w-full min-w-0 flex-col gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-
-    <div class="grid shrink-0 grid-cols-1 gap-3 md:grid-cols-2">
-
-      <div class="min-w-0">
-        <label class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-slate-700">
-          <span>Ref No.</span>
-          <input
-            v-model="form.refNo"
-            type="text"
-            placeholder="Enter Ref No."
-            class="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 font-normal outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-          />
-        </label>
-      </div>
-
       <div class="min-w-0">
         <label class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-slate-700">
           <span>* Tran Date</span>
@@ -162,42 +147,7 @@ function fieldClass(error) {
         <p v-if="errors.employeeId" class="mt-1 pl-[113px] text-xs text-red-500">
           {{ errors.employeeId }}
         </p>
-      </div>
-
-      <div class="min-w-0">
-        <div class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-slate-700">
-          <span>* Tran Type</span>
-
-          <div class="flex h-10 min-w-0 items-center gap-6">
-            <label class="flex shrink-0 cursor-pointer items-center gap-2 font-normal">
-              <input
-                v-model="form.tranType"
-                type="radio"
-                value="Cash_Sale"
-                class="h-4 w-4 accent-blue-600"
-              />
-              <span class="whitespace-nowrap">Cash Sale</span>
-            </label>
-
-            <label class="flex shrink-0 cursor-pointer items-center gap-2 font-normal">
-              <input
-                v-model="form.tranType"
-                type="radio"
-                value="Invoice"
-                class="h-4 w-4 accent-blue-600"
-              />
-              <span class="whitespace-nowrap">Invoice</span>
-            </label>
-          </div>
-        </div>
-
-        <p v-if="errors.tranType" class="mt-1 pl-[113px] text-xs text-red-500">
-          {{ errors.tranType }}
-        </p>
-      </div>
-
-    </div>
-
+      </div>      
     <div class="flex shrink-0 gap-2 overflow-x-auto pb-1">
       <button
         v-for="c in categories"

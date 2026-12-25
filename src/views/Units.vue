@@ -6,13 +6,13 @@
           Manage product units
         </p>
       </div>
-      <el-button type="primary" size="large" @click="openAdd">
+    </div>
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mx-2">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+        <el-button type="primary" size="large" @click="openAdd">
         <el-icon class="mr-1"><Plus /></el-icon>
         Add Unit
       </el-button>
-    </div>
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
         <el-input
           v-model="search"
           placeholder="Search unit..."

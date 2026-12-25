@@ -19,7 +19,7 @@
         </el-button>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mx-2">
       <div
         v-for="card in mainCards"
         :key="card.title"
@@ -60,7 +60,7 @@
           Overview of business income and expenses
         </p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mx-2">
         <div class="relative overflow-hidden bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl p-5 text-white shadow-sm hover:shadow-lg transition-all">
           <div class="absolute -right-5 -top-5 w-28 h-28 rounded-full bg-white/10"></div>
           <div class="relative flex items-center justify-between">
@@ -139,7 +139,7 @@
         </div>
       </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mx-2">
       <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-md transition-all">
         <div class="flex items-center justify-between">
           <div>
@@ -199,7 +199,7 @@
         </p>
       </div>
     </div>
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mx-2">
       <el-card shadow="never" class="!rounded-2xl !border-slate-100">
         <template #header>
           <div class="flex justify-between items-center">
@@ -282,7 +282,7 @@
         </el-table>
       </el-card>
     </div>
-    <el-card shadow="never" class="!rounded-2xl !border-slate-100">
+    <el-card shadow="never" class="!rounded-2xl !border-slate-100 mx-2">
       <template #header>
         <div class="flex justify-between items-center">
           <div>
@@ -322,7 +322,7 @@
         </template>
       </el-table>
     </el-card>
-    <el-card shadow="never" class="!rounded-2xl !border-slate-100">
+    <el-card shadow="never" class="!rounded-2xl !border-slate-100 mx-2">
       <template #header>
         <div class="flex justify-between items-center">
           <div>

@@ -5,14 +5,12 @@
         <label class="mb-1.5 block text-sm font-medium text-slate-600">
           Reference No.
         </label>
-
         <el-input
           :model-value="purchase.refNo"
           placeholder="Auto generated"
           readonly
         />
       </div>
-
       <div>
         <label class="mb-2 block text-sm font-medium text-slate-600">
           Transaction Type <span class="text-red-500">*</span>

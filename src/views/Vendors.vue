@@ -6,12 +6,8 @@
           Manage your vendors and suppliers
         </p>
       </div>
-      <el-button type="primary" size="large" @click="openAddDialog">
-        <el-icon class="mr-1"><Plus /></el-icon>
-        Add Vendor
-      </el-button>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 mx-2">
       <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
         <div class="flex justify-between items-center">
           <div>
@@ -67,7 +63,7 @@
         </div>
       </div>
     </div>
-    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden mx-2">
       <div class="p-5 border-b border-slate-100">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
@@ -88,7 +84,12 @@
                 <el-icon><Search /></el-icon>
               </template>
             </el-input>
+            
           </div>
+           <el-button type="primary" size="large" @click="openAddDialog">
+        <el-icon class="mr-1"><Plus /></el-icon>
+        Add Vendor
+      </el-button>
         </div>
       </div>
       <el-table
