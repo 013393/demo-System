@@ -21,7 +21,6 @@ function loadLocalData(key) {
 function saveLocalData(key, data) {
   localStorage.setItem(key, JSON.stringify(data))
 }
-
 const sales = ref([])
 const customers = ref([])
 const employees = ref([])
@@ -29,7 +28,6 @@ const customerPayments = ref([])
 const search = ref('')
 const showDialog = ref(false)
 const selectedSale = ref(null)
-
 const form = ref({
   saleId: '',
   amount: 0,
